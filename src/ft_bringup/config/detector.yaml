@@ -51,6 +51,8 @@ ft_detector:
   red_h_max2: 180
   blue_h_min: 100
   blue_h_max: 130
+  blue_s_min: 20
+  blue_v_min: 20
   s_min: 80
   v_min: 80
   min_area: 10

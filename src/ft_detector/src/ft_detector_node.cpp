@@ -201,6 +201,8 @@ class FtDetector {
 // 读灯条最小填充率
     pnh.param<double>("min_fill", min_fill_, 0.35);
     pnh.param<int>("vertical_kernel_h", vertical_kernel_h_, 15);
+    pnh.param<int>("blue_s_min", blue_s_min_, 60);
+    pnh.param<int>("blue_v_min", blue_v_min_, 60);
     pnh.param<bool>("roi_enabled", roi_enabled_, false);
     pnh.param<double>("roi_scale", roi_scale_, 2.0);
     pnh.param<double>("roi_margin", roi_margin_, 2.0);
@@ -302,7 +304,7 @@ class FtDetector {
     cv::bitwise_or(r1, r2, red_mask);  // 两段红色合并成一张 red_mask
 
 // 蓝色只有一段：H 100~130
-    cv::inRange(hsv, cv::Scalar(cfg_.blue_h_min, cfg_.s_min, cfg_.v_min),  // 蓝色只有一段：H 100~130
+    cv::inRange(hsv, cv::Scalar(cfg_.blue_h_min, blue_s_min_, blue_v_min_),  // 蓝色只有一段：H 100~130
 
 // 输出蓝 mask
                 cv::Scalar(cfg_.blue_h_max, 255, 255), blue_mask);  // 输出蓝 mask
@@ -1194,6 +1196,7 @@ class FtDetector {
 // 长宽比/填充率
   double min_aspect_ = 1.5, max_aspect_ = 12.0, min_fill_ = 0.35;
   int vertical_kernel_h_ = 15;
+  int blue_s_min_ = 60, blue_v_min_ = 60;
 
 // ROI 放大：跟随上一帧目标，丢 2 帧回全图
   bool roi_enabled_ = false;
